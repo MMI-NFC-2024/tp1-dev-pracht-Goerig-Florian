@@ -1,6 +1,7 @@
 ---
-import PlotFigure from "../components/PlotFigure.astro";
-import penguins from "../assets/pinguin.json";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PlotFigure from "../../components/PlotFigure.astro";
+import penguins from "../../assets/pinguin.json";
 import * as Plot from "@observablehq/plot";
 
 const options = {
@@ -25,16 +26,9 @@ const options = {
 };
 ---
 
-<html lang="fr">
-  <head
-    ><meta charset="utf-8" /><meta
-      name="viewport"
-      content="width=device-width"
-    /><title>Scatter</title></head
-  >
-  <body style="font-family: system-ui; padding: 2rem">
-    <a href="/">← Retour</a>
-    <h1>Scatter : Culmen length vs depth</h1>
+<SiteLayout title="Scatter – Pingouins">
+  <h1>Scatter : Culmen length vs depth</h1>
+  <div class="card">
     <PlotFigure options={options} />
-  </body>
-</html>
+  </div>
+</SiteLayout>

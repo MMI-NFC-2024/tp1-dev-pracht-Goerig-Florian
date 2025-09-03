@@ -1,19 +1,17 @@
 ---
-
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Observable Plot + Astro</title>
-  </head>
-  <body style="font-family: system-ui; padding: 2rem">
-    <h1>Démos Observable Plot</h1>
-    <ul>
-      <li><a href="/scatter">Scatter : longueur vs profondeur du bec</a></li>
-      <li><a href="/histogram">Histogramme : masses</a></li>
-      <li><a href="/bar">Barres : masse moyenne par espèce</a></li>
+<SiteLayout title="Accueil – Observable Plot + Astro">
+  <h1>Exemples de graphiques</h1>
+  <div class="card">
+    <p>Choisis un set de graphiques :</p>
+    <ul class="links">
+      <li>
+        <a href="/penguins/scatter">Scatter : longueur vs profondeur du bec</a>
+      </li>
+      <li><a href="/penguins/histogram">Histogramme : masses</a></li>
+      <li><a href="/penguins/bar">Barres : masse moyenne par espèce</a></li>
     </ul>
-  </body>
-</html>
+  </div>
+</SiteLayout>
