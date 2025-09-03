@@ -9,6 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.13.5"
+    "@observablehq/plot": "^0.6.17",
+    "astro": "^5.13.5",
+    "install": "^0.13.0",
+    "jsdom": "^26.1.0",
+    "npm": "^11.5.2"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7"
   }
 }
