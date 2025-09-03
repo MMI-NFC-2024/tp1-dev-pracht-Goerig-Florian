@@ -1,0 +1,33 @@
+---
+import PlotFigure from "../components/PlotFigure.astro";
+import penguins from "../assets/pinguin.json";
+import * as Plot from "@observablehq/plot";
+
+const options = {
+  marginLeft: 48,
+  marginBottom: 48,
+  x: { label: "Body mass (g)" },
+  y: { label: "Count" },
+  marks: [
+    Plot.rectY(
+      penguins.filter((d) => d.body_mass_g),
+      Plot.binX({ y: "count" }, { x: "body_mass_g", interval: 200 })
+    ),
+    Plot.ruleY([0]),
+  ],
+};
+---
+
+<html lang="fr">
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width"
+    /><title>Histogramme</title></head
+  >
+  <body style="font-family: system-ui; padding: 2rem">
+    <a href="/">← Retour</a>
+    <h1>Histogramme : Body mass</h1>
+    <PlotFigure options={options} />
+  </body>
+</html>

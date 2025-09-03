@@ -1,0 +1,33 @@
+---
+import PlotFigure from "../components/PlotFigure.astro";
+import penguins from "../assets/pinguin.json";
+import * as Plot from "@observablehq/plot";
+
+const options = {
+  marginLeft: 56,
+  marginBottom: 48,
+  x: { label: "Espèce" },
+  y: { label: "Masse moyenne (g)" },
+  marks: [
+    Plot.barY(
+      penguins.filter((d) => d.body_mass_g && d.species),
+      Plot.groupX({ y: "mean" }, { x: "species", y: "body_mass_g" })
+    ),
+    Plot.ruleY([0]),
+  ],
+};
+---
+
+<html lang="fr">
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width"
+    /><title>Barres</title></head
+  >
+  <body style="font-family: system-ui; padding: 2rem">
+    <a href="/">← Retour</a>
+    <h1>Masse moyenne par espèce</h1>
+    <PlotFigure options={options} />
+  </body>
+</html>
