@@ -1,0 +1,56 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PlotFigure from "../../components/PlotFigure.astro";
+import * as Plot from "@observablehq/plot";
+import skuas from "../../assets/antarctica-skuas.json"; // ← si tu utilises le JSON
+
+// ALTERNATIVE sans fichier JSON :
+// const skuas = [
+//   { species: "South polar skua", sex: "F", wingspan_cm: 137, mass_g: 1450 },
+//   { species: "South polar skua", sex: "M", wingspan_cm: 130, mass_g: 1350 },
+//   { species: "Brown skua",       sex: "F", wingspan_cm: 150, mass_g: 1650 },
+//   { species: "Brown skua",       sex: "M", wingspan_cm: 145, mass_g: 1550 },
+//   { species: "South polar skua", sex: "F", wingspan_cm: 136, mass_g: 1480 }
+// ];
+
+const wingspanMass = {
+  grid: true,
+  x: { label: "Envergure (cm)" },
+  y: { label: "Masse (g)" },
+  color: { legend: true },
+  marks: [
+    Plot.dot(skuas, {
+      x: "wingspan_cm",
+      y: "mass_g",
+      fill: "species",
+      r: 4,
+      tip: true,
+    }),
+  ],
+};
+
+const histWingspan = {
+  x: { label: "Envergure (cm)" },
+  y: { label: "Effectif" },
+  marks: [
+    Plot.rectY(
+      skuas,
+      Plot.binX({ y: "count" }, { x: "wingspan_cm", interval: 5 })
+    ),
+    Plot.ruleY([0]),
+  ],
+};
+---
+
+<SiteLayout title="Skuas – Faune antarctique">
+  <h1>Skuas (South polar / Brown)</h1>
+  <div class="card" style="margin-bottom:1rem;">
+    <h2 style="margin:0 0 .5rem;">Envergure vs Masse</h2>
+    <PlotFigure options={wingspanMass} />
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 .5rem;">Distribution des envergures</h2>
+    <PlotFigure options={histWingspan} />
+  </div>
+</SiteLayout>

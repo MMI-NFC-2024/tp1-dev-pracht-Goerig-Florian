@@ -1,0 +1,58 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PlotFigure from "../../components/PlotFigure.astro";
+import * as Plot from "@observablehq/plot";
+import seals from "../../assets/antarctica-seals.json"; // ← si tu utilises le JSON
+
+// ALTERNATIVE sans fichier JSON :
+// const seals = [
+//   { species: "Weddell seal", sex: "F", length_cm: 260, mass_kg: 380 },
+//   { species: "Weddell seal", sex: "M", length_cm: 270, mass_kg: 420 },
+//   { species: "Crabeater seal", sex: "F", length_cm: 240, mass_kg: 260 },
+//   { species: "Crabeater seal", sex: "M", length_cm: 245, mass_kg: 280 },
+//   { species: "Weddell seal", sex: "F", length_cm: 255, mass_kg: 360 },
+//   { species: "Crabeater seal", sex: "F", length_cm: 238, mass_kg: 250 }
+// ];
+
+const scatter = {
+  grid: true,
+  x: { label: "Longueur (cm)" },
+  y: { label: "Masse (kg)" },
+  color: { legend: true },
+  marks: [
+    Plot.dot(seals, {
+      x: "length_cm",
+      y: "mass_kg",
+      fill: "species",
+      r: 4,
+      tip: true,
+    }),
+  ],
+};
+
+const barsMean = {
+  marginLeft: 56,
+  x: { label: "Espèce" },
+  y: { label: "Masse moyenne (kg)" },
+  marks: [
+    Plot.barY(
+      seals,
+      Plot.groupX({ y: "mean" }, { x: "species", y: "mass_kg" })
+    ),
+    Plot.ruleY([0]),
+  ],
+};
+---
+
+<SiteLayout title="Phoques – Faune antarctique">
+  <h1>Phoques (Weddell / Crabeater)</h1>
+  <div class="card" style="margin-bottom:1rem;">
+    <h2 style="margin:0 0 .5rem;">Longueur vs Masse</h2>
+    <PlotFigure options={scatter} />
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 .5rem;">Masse moyenne par espèce</h2>
+    <PlotFigure options={barsMean} />
+  </div>
+</SiteLayout>

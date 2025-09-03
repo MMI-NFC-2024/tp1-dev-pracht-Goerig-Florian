@@ -1,0 +1,8 @@
+[
+  { "species": "Weddell seal",  "sex": "F", "length_cm": 260, "mass_kg": 380 },
+  { "species": "Weddell seal",  "sex": "M", "length_cm": 270, "mass_kg": 420 },
+  { "species": "Crabeater seal","sex": "F", "length_cm": 240, "mass_kg": 260 },
+  { "species": "Crabeater seal","sex": "M", "length_cm": 245, "mass_kg": 280 },
+  { "species": "Weddell seal",  "sex": "F", "length_cm": 255, "mass_kg": 360 },
+  { "species": "Crabeater seal","sex": "F", "length_cm": 238, "mass_kg": 250 }
+]

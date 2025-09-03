@@ -10,10 +10,21 @@ const { title = "Observable Plot + Astro" } = Astro.props;
     <style>
       :root {
         --max: 980px;
+        --brand: #2563eb;
       }
+
       * {
         box-sizing: border-box;
       }
+
+      /* 1) Reset GLOBAL pour enlever tous les soulignements par défaut */
+      a,
+      a:link,
+      a:visited {
+        text-decoration: none !important;
+        color: inherit;
+      }
+
       body {
         margin: 0;
         font-family:
@@ -26,8 +37,13 @@ const { title = "Observable Plot + Astro" } = Astro.props;
         background: #fafafa;
         color: #111;
       }
+
       header {
         border-bottom: 1px solid #eee;
+        background: #fff;
+      }
+      footer {
+        border-top: 1px solid #eee;
         background: #fff;
       }
       .wrap {
@@ -35,21 +51,15 @@ const { title = "Observable Plot + Astro" } = Astro.props;
         margin: 0 auto;
         padding: 1rem;
       }
-      nav a {
-        margin-right: 1rem;
-        text-decoration: none;
-        color: #333;
-      }
-      nav a[aria-current="page"] {
-        font-weight: 700;
-      }
       main {
         min-height: 65vh;
       }
+
       h1 {
         font-size: clamp(1.5rem, 1.6rem + 1vw, 2rem);
         margin: 0 0 1rem;
       }
+
       .card {
         background: #fff;
         border: 1px solid #eee;
@@ -57,45 +67,121 @@ const { title = "Observable Plot + Astro" } = Astro.props;
         padding: 1rem 1.25rem;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
       }
-      footer {
-        border-top: 1px solid #eee;
+
+      /* 2) Boutons PILLS réutilisables */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1rem;
+        line-height: 1;
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        background: #fff;
+        color: #111;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.06s;
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        background: #f4f6f8;
+        border-color: #dcdfe3;
+        outline: none;
+        transform: translateY(-1px);
+      }
+      .btn.primary {
+        background: var(--brand);
+        border-color: #1d4ed8;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      }
+      .btn.primary:hover,
+      .btn.primary:focus-visible {
+        background: #1d4ed8;
+        border-color: #1e40af;
+      }
+
+      /* 3) Listes de liens → rangées de boutons */
+      ul.links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      ul.links li {
+        margin: 0;
+      }
+      ul.links a {
+        @apply: none;
+      } /* ignore; juste pour clarté */
+      ul.links a {
+        /* applique le style bouton automatiquement */
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        background: #fff;
+        color: #111;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.06s;
+      }
+      ul.links a:hover,
+      ul.links a:focus-visible {
+        background: #f4f6f8;
+        border-color: #dcdfe3;
+        outline: none;
+        transform: translateY(-1px);
+      }
+
+      /* 4) Nav du header → auto-boutons (même si tu n’ajoutes pas de classe) */
+      header nav {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      header nav a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 0.8rem;
+        border: 1px solid transparent;
+        border-radius: 999px;
+      }
+      header nav a[aria-current="page"] {
+        border-color: #e5e7eb;
         background: #fff;
       }
-     ul.links {
-  list-style:none;
-  padding:0;
-  margin:0;
-  display:grid;
-  gap:.75rem;
-}
+      header nav a:hover {
+        background: #f4f6f8;
+      }
 
-ul.links a {
-  display:block;
-  padding:.75rem 1rem;
-  border:1px solid #eee;
-  border-radius:12px;
-  background:#fff;
-  text-decoration:none;  /* enlève le souligné */
-  color:#111;
-}
-
-ul.links a:hover {
-  border-color:#ddd;
-  background:#f9f9f9;
-}
-
+      /* Accessibilité focus */
+      a:focus-visible {
+        outline: 2px solid #6aa7ff;
+        outline-offset: 2px;
+        border-radius: 6px;
       }
     </style>
   </head>
+
   <body>
     <header>
       <div class="wrap">
         <div
           style="display:flex; gap:1rem; align-items:center; justify-content:space-between;"
         >
-          <a href="/" style="font-weight:800; text-decoration:none; color:#111;"
-            > R-312 Plot Demos</a
-          >
+          <a href="/" style="font-weight:800;">R-312 Plot Demos</a>
           <nav>
             <a
               href="/"
@@ -107,6 +193,12 @@ ul.links a:hover {
               aria-current={Astro.url.pathname.startsWith("/penguins")
                 ? "page"
                 : undefined}>Pingouins</a
+            >
+            <a
+              href="/antarctica"
+              aria-current={Astro.url.pathname.startsWith("/antarctica")
+                ? "page"
+                : undefined}>Faune</a
             >
           </nav>
         </div>
@@ -124,7 +216,8 @@ ul.links a:hover {
       >
         <small>© {new Date().getFullYear()} – Démo Observable Plot</small>
         <small
-          ><a href="https://observablehq.com/plot/getting-started">Doc Plot</a
+          ><a class="btn" href="https://observablehq.com/plot/getting-started"
+            >Doc Plot</a
           ></small
         >
       </div>

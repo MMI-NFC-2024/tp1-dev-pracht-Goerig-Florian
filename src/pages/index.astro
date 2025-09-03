@@ -2,16 +2,10 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<SiteLayout title="Accueil – Observable Plot + Astro">
+<SiteLayout title="Accueil – Observable Plot">
   <h1>Exemples de graphiques</h1>
-  <div class="card">
-    <p>Choisis un set de graphiques :</p>
-    <ul class="links">
-      <li>
-        <a href="/penguins/scatter">Scatter : longueur vs profondeur du bec</a>
-      </li>
-      <li><a href="/penguins/histogram">Histogramme : masses</a></li>
-      <li><a href="/penguins/bar">Barres : masse moyenne par espèce</a></li>
-    </ul>
-  </div>
+  <ul class="links">
+    <li><a href="/penguins">🐧 Pingouins</a></li>
+    <li><a href="/antarctica">❄️ Faune antarctique</a></li>
+  </ul>
 </SiteLayout>

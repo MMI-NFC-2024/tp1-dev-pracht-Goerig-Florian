@@ -1,0 +1,7 @@
+[
+  { "species": "South polar skua", "sex": "F", "wingspan_cm": 137, "mass_g": 1450 },
+  { "species": "South polar skua", "sex": "M", "wingspan_cm": 130, "mass_g": 1350 },
+  { "species": "Brown skua",       "sex": "F", "wingspan_cm": 150, "mass_g": 1650 },
+  { "species": "Brown skua",       "sex": "M", "wingspan_cm": 145, "mass_g": 1550 },
+  { "species": "South polar skua", "sex": "F", "wingspan_cm": 136, "mass_g": 1480 }
+]
