@@ -1,0 +1,27 @@
+<style>ul.links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+ul.links li {
+    background: #e0f7fa;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: background 0.2s;
+    list-style: none
+}
+
+ul.links li:hover {
+    background: #b2ebf2;
+}
+
+ul.links a {
+    text-decoration: none;
+    color: #00796b;
+    font-weight: bold;
+}
+
+</style>
